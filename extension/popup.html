@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TruthLens</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <h3>TruthLens</h3>
+      <label>
+        <input type="checkbox" id="autoVerify" />
+        Automatic verification
+      </label>
+      <div class="row">
+        <button id="signIn">Sign in (magic link)</button>
+      </div>
+      <div class="row">
+        <label for="pairing">Pairing code</label>
+        <input id="pairing" placeholder="Paste pairing code" />
+        <button id="savePairing">Save</button>
+      </div>
+      <div class="row small">Open the web app sign-in to receive a pairing code after you click the magic link.</div>
+      <div class="row">
+        <button id="openInbox">Open sign-in page</button>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

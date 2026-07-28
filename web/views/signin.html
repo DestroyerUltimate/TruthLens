@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TruthLens — Sign in</title>
+  </head>
+  <body>
+    <h2>Sign in to TruthLens</h2>
+    <form id="fm">
+      <label>Email: <input type="email" id="email" required></label>
+      <button type="submit">Send magic link</button>
+    </form>
+    <div id="out"></div>
+
+    <script>
+      document.getElementById('fm').addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const res = await fetch('/api/magic-link', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email }) });
+        const j = await res.json();
+        if (j.link) {
+          document.getElementById('out').innerHTML = 'Dev link (no SMTP configured): <a href="'+j.link+'">'+j.link+'</a>';
+        } else {
+          document.getElementById('out').innerText = 'If an email account is provided, you will receive a magic link.';
+        }
+      })
+    </script>
+  </body>
+</html>

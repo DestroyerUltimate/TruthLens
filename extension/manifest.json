@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "TruthLens",
+  "description": "Injects credibility badges into Instagram posts and verifies written claims.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "http://localhost:3000/*",
+    "https://localhost:3000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TruthLens"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
